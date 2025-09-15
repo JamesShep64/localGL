@@ -20,8 +20,10 @@ bool Game::update(float){
     input.windowInput();
     cam.setView();
     if(input.doSpawn()){
-        std::cout<<"SPAWNING\n";
         world.doSpawn();
+    }
+    if(input.createNewSpawnPoint()){
+        world.addPoint();
     }
     return q;
 }

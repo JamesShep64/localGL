@@ -32,7 +32,16 @@ static void drawTriangleArray(std::vector<T>& vertices,GLuint shaderProgram){
   glUseProgram(shaderProgram);
   glDrawArrays(GL_TRIANGLES,0,vertices.size());
 }
-
+template<typename  T>
+static void drawLineArray(std::vector<T>& vertices,GLuint shaderProgram){
+  glUseProgram(shaderProgram);
+  glDrawArrays(GL_LINES,0,vertices.size());
+}
+template<typename  T>
+static void drawLinesArray(std::vector<T>& vertices,GLuint shaderProgram){
+  glUseProgram(shaderProgram);
+  glDrawArrays(GL_TRIANGLES,0,vertices.size());
+}
 template<typename T>
 static void setElementBuffer(std::vector<T>& elements, GLuint shaderProgram){
   glUseProgram(shaderProgram);
@@ -43,6 +52,8 @@ static void setElementBuffer(std::vector<T>& elements, GLuint shaderProgram){
 }
 
   static void drawElementArray(std::vector<unsigned int>& elements,  GLuint shaderProgram);
+
+  static void drawElementLineArray(std::vector<unsigned int>& elements,  GLuint shaderProgram);
 
   bool loadTexture(char* path, GLuint shaderProgram, char* textureName);
   std::vector<Vertex> vertex_array;

@@ -133,3 +133,7 @@ void Material::drawElementArray(std::vector<unsigned int>& elements, GLuint shad
     glUseProgram(shaderProgram);
     glDrawElements(GL_TRIANGLES,elements.size(),GL_UNSIGNED_INT,0);
 }
+void Material::drawElementLineArray(std::vector<unsigned int>& elements,  GLuint shaderProgram){
+    glUseProgram(shaderProgram);
+    glDrawElements(GL_LINES,elements.size(),GL_UNSIGNED_INT,0);
+}

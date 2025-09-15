@@ -32,6 +32,7 @@ std::vector<GLuint> elements = {
 void initGeometry(){
     g.init();
     Drawings::init(g);
+    Drawings::setShader(g.landShader);
     game.init(pWindow);
     sky.loadObjToTriangleArray((char*)"./sphere.obj");
     if(!sky.loadTexture((char*)"./sky.jpg", g.skyShader,(char*)"sky"))
@@ -48,6 +49,7 @@ void render(SDL_Window* window){
     glm::mat4 model = glm::mat4(1.0f); // no transform
     glm::mat4 m = glm::scale(glm::mat4(1.0f),glm::vec3(3000,3000,3000));
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+    //Drawings::drawLines(game.world.lines, Drawings::RED);
 //draw land
     glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
     g.setArrayToLand(g.landShader);
@@ -58,12 +60,14 @@ void render(SDL_Window* window){
     Material::setElementBuffer(game.world.indices,g.landShader);
     Material::drawElementArray(game.world.indices,g.landShader);
 //draw spawn
-    Drawings::setShader(g.landShader);
-    glPolygonMode( GL_FRONT_AND_BACK, GL_LINE );
-    g.setArrayToLand(g.landShader);
-    g.setCamera(g.landShader, game.cam);
-    g.setModel(model,g.landShader);
     Drawings::drawSquare(game.world.topSpawnCorner,game.world.bottomSpawnCorner,Drawings::YELLOW);
+    Drawings::drawSquare(game.world.topConCorner,game.world.bottomConCorner,Drawings::PURPLE);
+    glPolygonMode( GL_FRONT_AND_BACK, GL_FILL );
+    for( Node n : game.world.testSpawns)
+        Drawings::drawPoint(n.pos, Drawings::PINK);
+    Drawings::drawLines(game.world.spawnRay,0, Drawings::ORANGE);
+    Drawings::drawPoint(game.world.spawnPoint.pos, Drawings::RED);
+    Drawings::drawPoint(game.world.originPoint.pos, Drawings::BLUE);
 //draw sky
     glPolygonMode( GL_FRONT_AND_BACK, GL_FILL );
     g.setArrayToSky(g.skyShader);

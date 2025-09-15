@@ -10,6 +10,7 @@ enum  keys{
   W=119,
   S=115,
   D=100,
+  C=99,
   CTRL=1073742048,
   SHIFT= 1073742049,
   LEFT=1073741904,
@@ -27,6 +28,7 @@ class Input{
     bool handleInputs();
     void windowInput();
     bool doSpawn();
+    bool createNewSpawnPoint();
     glm::vec3 translateCam(glm::vec3 look);
     glm::vec3 lookCam();
   private:

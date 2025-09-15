@@ -34,12 +34,18 @@ void Node::addConnections(Node* a, Node* b){
     addTriangle(a->id,b->id, id);
 }
 
-bool Node::connectToArea(std::vector<uint> found){
+std::array<std::vector<Node::Ray>, 2> Node::connectToArea(std::vector<uint> found){
+    std::cout<<"NODES FOUND: "<<found.size()<<"\n";
+    std::vector<Ray> u_line;
+    std::vector<Ray> t_line;
     bool col_found = false;
-    if(Node::nodes == nullptr){std::cerr<<"NODES NULL\n";return false;}
+    if(Node::nodes == nullptr){
+        std::cerr<<"NODES NULL\n";
+        return std::array<std::vector<Ray>,2> {std::vector<Ray>(),std::vector<Ray>()};
+    }
     std::vector<Ray> rays;
     if(found.size() < 2)
-        return false;
+        return std::array<std::vector<Ray>,2> {std::vector<Ray>(),std::vector<Ray>()};
     for(int i = 0; i < found.size()-2; i++){
         auto outer_it = getId_map().find(found[i]);
         if (outer_it != getId_map().end()){
@@ -62,6 +68,9 @@ bool Node::connectToArea(std::vector<uint> found){
                             rays.push_back(ray1);
                             rays.push_back(ray2);
                             rays.push_back(ray3);
+                            u_line.push_back(ray1);
+                            u_line.push_back(ray2);
+                            u_line.push_back(ray3);
                         } 
                     }
                 }
@@ -73,11 +82,13 @@ bool Node::connectToArea(std::vector<uint> found){
     for(int i=0; i < rays.size(); i++){
         no_collision = true;
         for(int j=0; j < rays.size(); j++){
+        /*
             if(j == i ||  ((j > i - 2) && 
                 ((i%3==0 && j == i + 2) || 
                  (i%3==1 && j == i - 1) ||
                  (i%3==2 && j == i - 1))))
                 continue;
+          */
             if(checkRayIntersection2D(rays[i].zero, rays[j])){
                 no_collision = false;
                 break;
@@ -96,7 +107,7 @@ bool Node::connectToArea(std::vector<uint> found){
             addConnections(n, r);
         }
     }
-    return col_found;
+    return {t_line, u_line};
 }
 
 bool Node::checkRayIntersection2D(const Vec3& point,const Ray& ray){
@@ -146,7 +157,7 @@ void Node::addTriangle(const int& a,const int& b,const int& c){
 }
 
 void Node::print() const{
-    std::cout << "Node(id=" << id << ", x=" << pos.x << ", y=" <<  pos.y<< ", z=" <<  pos.z << ")\n";
+    std::cout << "Node(id=" << id << ", x=" << pos.x << ", y=" <<  pos.y<< ", z=" <<  pos.z <<", connections: "<< ")"<<std::endl;
 }
 
 

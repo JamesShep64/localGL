@@ -1,7 +1,9 @@
 #include <epoxy/gl.h>
 #include "GraphicsEngine.h"
 #include "Material.h"
+#include "Quad.h"
 #include "Vec3.h"
+#include "Node.h"
 #include "glm/glm/ext/vector_float3.hpp"
 #include <vector>
 class Drawings{
@@ -47,8 +49,6 @@ public:
     drawingShader = shader;
   };
   static const void drawSquare(Vec3& top, Vec3& bottom, Color c){
-    top.print();
-    bottom.print();
     std::vector<glm::vec3> square;
     //triangle one
     square.emplace_back(top.x,0,top.z);
@@ -56,13 +56,53 @@ public:
     square.emplace_back(top.x,0,bottom.z);
     square.emplace_back(bottom.x,0,bottom.z);
     std::vector<uint> indices{
-    0,1,2,
-    3,1,2
+    0,1,
+    0,2,
+    3,1,
+    3,2
     };
     g.setArrayToLand(drawingShader);
     g.setColor(getColor(c),drawingShader);
     Material::setTriangleBuffer(square,drawingShader);
     Material::setElementBuffer(indices, drawingShader);
-    Material::drawElementArray(indices, drawingShader);
+    Material::drawElementLineArray(indices, drawingShader);
   }
+  static const void drawPoint(Vec3& spawnPoint, Color c){
+    Vec3 offset = Vec3(.5,0,.5);
+    Vec3 top = spawnPoint + offset;
+    Vec3 bottom = spawnPoint - offset;
+
+    std::vector<glm::vec3> square;
+    square.emplace_back(top.x,0,top.z);
+    square.emplace_back(bottom.x,0,top.z);
+    square.emplace_back(top.x,0,bottom.z);
+    square.emplace_back(bottom.x,0,bottom.z);
+
+    std::vector<uint> indices{
+      0,1,2,
+      3,1,2
+    };
+
+    g.setArrayToLand(drawingShader);
+    g.setColor(getColor(c),drawingShader);
+    Material::setTriangleBuffer(square,drawingShader);
+    Material::setElementBuffer(indices, drawingShader);
+    Material::drawElementArray(indices, drawingShader);
+
+  };
+  static const void drawLines(Node::Ray* rays,size_t num_rays, Color c){
+    //std::cout<<"LINES: "<<rays.size()<<"\n";
+    std::vector<glm::vec3> lines;
+     for(size_t i = 0; i < num_rays; i++){
+      auto ray = rays[i];
+      lines.emplace_back(ray.zero.x, ray.zero.y, ray.zero.z);
+      lines.emplace_back(ray.zero.x + ray.vec.x, ray.zero.y + ray.vec.y, ray.zero.z + ray.vec.z);
+     }
+
+    g.setArrayToLand(drawingShader);
+    g.setColor(getColor(c),drawingShader);
+    Material::setTriangleBuffer(lines,drawingShader);
+    Material::drawLineArray(lines, drawingShader);
+
+  };
 };

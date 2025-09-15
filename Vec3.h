@@ -49,3 +49,6 @@ static float magnitude(const Vec3 v){
     auto mag = sqrt(v.x*v.x + v.y*v.y + v.z*v.z);
     return mag;
 }
+static Vec3 dot(const Vec3& l, const Vec3& r){
+    return Vec3(l.x * r.x, l.y * r.y,l.z * r.z);
+}

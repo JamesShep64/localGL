@@ -7,8 +7,8 @@
 #include <vector>
 #include "Vec3.h"
 class Node{
-struct Ray {Node* n;Vec3 zero; Vec3 vec;};
 public:
+struct Ray {Node* n;Vec3 zero; Vec3 vec;};
   static std::unordered_map<int, std::unordered_map<int, std::unordered_set<int>>>& getId_map() {
     static std::unordered_map<int, std::unordered_map<int, std::unordered_set<int>>> instance;
     return instance;
@@ -36,7 +36,7 @@ public:
   void print() const;
   void setLink();
   void addConnections(Node* a, Node* b);
-  bool connectToArea(std::vector<uint> v);
+  std::array<std::vector<Ray>, 2> connectToArea(std::vector<uint> v);
 
 private:
   static std::array<int,3> sort_ids(const int& a,const int& b,const int& c);

@@ -66,6 +66,9 @@ void Input::windowInput(){
 bool Input::doSpawn(){
   return this->wasPressed(CTRL);
 }
+bool Input::createNewSpawnPoint(){
+  return this->wasPressed(C);
+}
 glm::vec3 Input::translateCam(glm::vec3 look){
     yCursorMotion=0;
     xCursorMotion=0;

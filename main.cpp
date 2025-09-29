@@ -5,6 +5,7 @@
 #include "Game.h"
 #include "Material.h"
 #include "Drawings.h"
+#include "SDL_mouse.h"
 #include "World.h"
 #include "glm/glm/ext/vector_float3.hpp"
 #include <SDL2/SDL_events.h>
@@ -40,10 +41,15 @@ void initGeometry(){
     shaderProgram = g.skyShader;
     }
 void render(SDL_Window* window){
-    int winWidth, winHeight;
+    int winWidth, winHeight, mouseX, mouseY;
     SDL_GetWindowSize(pWindow,&winWidth, &winHeight);
+    SDL_GetMouseState(&mouseX, &mouseY);
     glViewport(0,0,winWidth, winHeight);
     float z = 1.0;
+    
+    game.cam.setWindowSize(winWidth, winHeight);
+    game.cam.setMousePosition(mouseX, mouseY);
+    game.cam.setCursorVector();
     quit = game.update(z);
 
     glm::mat4 model = glm::mat4(1.0f); // no transform

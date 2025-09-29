@@ -7,6 +7,7 @@
 #include "glm/glm/gtc/type_ptr.hpp"
 #include "glm/glm/trigonometric.hpp"
 #include <cmath>
+#include <cstdio>
 #include <cstring>
 
 Camera::Camera(){
@@ -39,4 +40,16 @@ void Camera::setView(){
 }
 glm::mat4 Camera::getView(){
     return this->view;
+}
+void Camera::setMousePosition(int& x, int& y){mouseX = x; mouseY = y;}
+void Camera::setWindowSize(int& width, int& height){winWidth = width; winHeight = height;}
+void Camera::setCursorVector(){
+    float x = (2.0f * mouseX) / winWidth - 1.0f; 
+    float y = 1.0f - (2.0f * mouseY) / winHeight;
+    glm::vec4 clipCoords = glm::vec4(x, y, -1.0f, 1.0f);
+    glm::vec4 eyeCoords = glm::inverse(perspective) * clipCoords;
+    eyeCoords = glm::vec4(eyeCoords.x, eyeCoords.y,-1.0f, 0.0f);
+    glm::vec3 worldDir = glm::normalize(glm::vec3(glm::inverse(view) * eyeCoords));
+    printf("world vec: %f, %f, %f\n",worldDir.x,worldDir.y, worldDir.z);
+    cursorVector = worldDir;
 }
